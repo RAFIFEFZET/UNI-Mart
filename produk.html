@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Produk – UNIMart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="main.css" />
+</head>
+<body>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav class="navbar">
+    <div class="navbar__logo">
+      <img src="logo/Logo-primary.svg" alt="UNIMart Logo" />
+    </div>
+
+    <ul class="navbar__links">
+      <li><a href="home.html">Beranda</a></li>
+      <li><a href="produk.html" class="active">Produk</a></li>
+      <li><a href="lokasi.html">Lokasi</a></li>
+    </ul>
+
+    <div class="navbar__icons">
+      <button class="icon-btn" id="wishlistBtn" aria-label="Wishlist">
+        <img src="icon/wishlist.svg" alt="Wishlist" />
+        <span class="icon-badge">0</span>
+      </button>
+      <button class="icon-btn" id="cartBtn" aria-label="Keranjang">
+        <img src="icon/cart.svg" alt="Cart" />
+        <span class="icon-badge">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══ HERO (Katalog) ═══ -->
+  <section class="hero hero--catalog">
+    <img class="hero__product" src="img/hero/Hero.png" alt="" />
+    <div class="hero__content hero__content--catalog">
+      <h1 class="hero__headline hero__headline--catalog">Katalog Produk</h1>
+      <form class="hero__search hero__search--catalog" role="search" onsubmit="return false;">
+        <input type="text" id="searchInput" placeholder="Cari produk…" aria-label="Cari produk" autocomplete="off" />
+        <button class="hero__search-btn" type="submit" aria-label="Cari">
+          <img src="icon/search.svg" alt="" />
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ═══ MAIN CONTENT ═══ -->
+  <section class="produk-section">
+    <div class="produk-content">
+
+      <!-- ── LEFT SIDEBAR ── -->
+      <aside class="cat-sidebar">
+
+        <!-- Category List -->
+        <div class="cat-panel">
+          <div class="cat-panel__header">Kategori</div>
+          <nav class="cat-list">
+
+            <a href="#" class="cat-list-item active" data-kategori="semua">
+              <div class="cat-list-item__icon">
+                <img src="https://www.figma.com/api/mcp/asset/df46ed62-c232-46b6-9104-279bf2b25324" alt="" />
+              </div>
+              <span class="cat-list-item__name">Semua Produk</span>
+              <span class="cat-list-item__count">124</span>
+            </a>
+
+            <a href="#" class="cat-list-item" data-kategori="beras">
+              <div class="cat-list-item__icon">
+                <img src="https://www.figma.com/api/mcp/asset/150f1bf5-05c7-43b1-8719-4a5767f5e835" alt="" />
+              </div>
+              <span class="cat-list-item__name">Beras &amp; Bahan Pokok</span>
+              <span class="cat-list-item__count">18</span>
+            </a>
+
+            <a href="#" class="cat-list-item" data-kategori="minyak-bumbu">
+              <div class="cat-list-item__icon">
+                <img src="https://www.figma.com/api/mcp/asset/3d410024-a23c-4437-8fb7-2761e60ec9b9" alt="" />
+              </div>
+              <span class="cat-list-item__name">Minyak &amp; Bumbu</span>
+              <span class="cat-list-item__count">22</span>
+            </a>
+
+            <a href="#" class="cat-list-item" data-kategori="snack">
+              <div class="cat-list-item__icon">
+                <img src="https://www.figma.com/api/mcp/asset/272e89d2-11e8-4586-8b20-27c35367531f" alt="" />
+              </div>
+              <span class="cat-list-item__name">Snack &amp; Cemilan</span>
+              <span class="cat-list-item__count">36</span>
+            </a>
+
+            <a href="#" class="cat-list-item" data-kategori="minuman">
+              <div class="cat-list-item__icon">
+                <img src="https://www.figma.com/api/mcp/asset/b1c845d4-a3c7-4aa1-b402-ac35f4c1a518" alt="" />
+              </div>
+              <span class="cat-list-item__name">Minuman</span>
+              <span class="cat-list-item__count">28</span>
+            </a>
+
+            <a href="#" class="cat-list-item" data-kategori="susu">
+              <div class="cat-list-item__icon">
+                <img src="https://www.figma.com/api/mcp/asset/d75fba57-fab4-436a-b708-4e867344264a" alt="" />
+              </div>
+              <span class="cat-list-item__name">Susu &amp; Olahan</span>
+              <span class="cat-list-item__count">14</span>
+            </a>
+
+            <a href="#" class="cat-list-item" data-kategori="kopi-teh">
+              <div class="cat-list-item__icon">
+                <img src="https://www.figma.com/api/mcp/asset/2d0c057d-791c-4324-9ace-10b8699f614d" alt="" />
+              </div>
+              <span class="cat-list-item__name">Kopi &amp; Teh</span>
+              <span class="cat-list-item__count">19</span>
+            </a>
+
+            <a href="#" class="cat-list-item" data-kategori="gula-permen">
+              <div class="cat-list-item__icon">
+                <img src="https://www.figma.com/api/mcp/asset/e2829f44-0b8f-4e3f-bb69-4efe6688dbda" alt="" />
+              </div>
+              <span class="cat-list-item__name">Gula &amp; Permen</span>
+              <span class="cat-list-item__count">11</span>
+            </a>
+
+            <a href="#" class="cat-list-item" data-kategori="instan">
+              <div class="cat-list-item__icon">
+                <img src="https://www.figma.com/api/mcp/asset/dbd5c549-307b-4918-a56d-9fe9af14d5e7" alt="" />
+              </div>
+              <span class="cat-list-item__name">Makanan Instan</span>
+              <span class="cat-list-item__count">23</span>
+            </a>
+
+          </nav>
+        </div><!-- /cat-panel -->
+
+        <!-- Price Range -->
+        <div class="price-panel">
+          <div class="price-panel__header">
+            <p class="price-panel__title">Rentang Harga</p>
+            <a href="#" class="price-panel__reset" id="priceReset">Reset</a>
+          </div>
+          <div class="price-range-inputs">
+            <div class="price-input-group">
+              <label for="priceMin">Min</label>
+              <div class="price-input-wrap">
+                <span>Rp</span>
+                <input type="text" id="priceMin" value="0" />
+              </div>
+            </div>
+            <div class="price-input-group">
+              <label for="priceMax">Max</label>
+              <div class="price-input-wrap">
+                <span>Rp</span>
+                <input type="text" id="priceMax" placeholder="Maks" />
+              </div>
+            </div>
+          </div>
+          <button class="price-apply-btn" type="button">Terapkan</button>
+        </div><!-- /price-panel -->
+
+        <!-- Promo Sidebar Card -->
+        <div class="promo-sidebar">
+          <div class="promo-sidebar__deco1"></div>
+          <div class="promo-sidebar__deco2"></div>
+          <p class="promo-sidebar__label">Promo Spesial</p>
+          <p class="promo-sidebar__title">Diskon 25%</p>
+          <p class="promo-sidebar__desc">Untuk pembelian pertama Anda hari ini.</p>
+        </div>
+
+      </aside><!-- /cat-sidebar -->
+
+      <!-- ── PRODUCT GRID ── -->
+      <div class="product-grid">
+
+        <!-- Grid Header -->
+        <div class="product-grid__header">
+          <div class="product-grid__title-wrap">
+            <h2 class="product-grid__title">Semua Produk</h2>
+            <p class="product-grid__subtitle" id="product-subtitle">Menampilkan 1–8 dari 12 produk</p>
+          </div>
+          <div class="sort-control">
+            <img src="https://www.figma.com/api/mcp/asset/6f808ca2-daa7-4d67-9f5a-bcd53e60cbc5" alt="" />
+            <span>Urutkan:</span>
+            <select id="sortSelect" aria-label="Urutkan produk">
+              <option value="" disabled selected>Urutkan</option>
+              <option value="harga-rendah">Harga Terendah</option>
+              <option value="harga-tinggi">Harga Tertinggi</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Product Cards (dirender oleh produk.js) -->
+        <div class="product-cards" id="product-cards-container">
+        </div>
+
+        <!-- Promo Banner -->
+        <div class="promo-banner">
+          <div class="promo-banner__text">
+            <p class="promo-banner__label">Belanja Lebih, Hemat Lebih</p>
+            <p class="promo-banner__title">Gratis ongkir untuk pesanan<br>di atas Rp 150.000</p>
+            <p class="promo-banner__desc">
+              Penuhi keranjang Anda dengan produk pilihan UNI Mart dan nikmati
+              pengiriman tanpa biaya tambahan ke seluruh kota.
+            </p>
+          </div>
+          <div class="promo-banner__actions">
+            <button class="promo-banner__btn promo-banner__btn--primary">Lihat Semua Promo</button>
+            <button class="promo-banner__btn promo-banner__btn--outline">Pelajari Syarat</button>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <nav class="pagination" id="pagination" aria-label="Halaman produk"></nav>
+
+      </div><!-- /product-grid -->
+
+    </div><!-- /produk-content -->
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <!-- Wave top decoration -->
+    <div class="footer__wave">
+      <img src="img/footer/Building.svg" alt="" />
+    </div>
+
+    <!-- Main columns -->
+    <div class="footer__main">
+      <!-- Column 1: Brand -->
+      <div class="footer-col">
+        <img class="footer-col__logo"
+             src="logo/Logo-secondary.svg"
+             alt="UNIMart" />
+        <p class="footer-col__desc">
+          Tempat belanja kebutuhan harian Anda dengan harga ramah dan kualitas terjamin.
+          Melayani sepenuh hati sejak tahun 2019.
+        </p>
+      </div>
+
+      <!-- Column 2: Belanja -->
+      <div class="footer-col">
+        <h4>Belanja</h4>
+        <ul>
+          <li><a href="#">Semua Kategori</a></li>
+          <li><a href="#">Promo Mingguan</a></li>
+          <li><a href="#">Produk Terbaru</a></li>
+          <li><a href="#">Best Seller</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Bantuan -->
+      <div class="footer-col">
+        <h4>Bantuan</h4>
+        <ul>
+          <li><a href="#">Pusat Bantuan</a></li>
+          <li><a href="#">Status Pesanan</a></li>
+          <li><a href="#">Pengiriman</a></li>
+          <li><a href="#">Pengembalian</a></li>
+          <li><a href="#">Syarat &amp; Ketentuan</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Hubungi Kami -->
+      <div class="footer-col">
+        <h4>Hubungi Kami</h4>
+
+        <div class="footer-contact-item">
+          <img src="img/footer/location.svg" alt="" />
+          <span>Jl. Durian Raya Blok E / 5, RT.02/RW.12, Cilebut Tim., Kec. Sukaraja, Kabupaten Bogor, Jawa Barat 16710</span>
+        </div>
+        <div class="footer-contact-item">
+          <img src="img/footer/phone.svg" alt="" />
+          <span>+62 21 5500 1234</span>
+        </div>
+        <div class="footer-contact-item">
+          <img src="img/footer/email.svg" alt="" />
+          <span>unimart@example.com</span>
+        </div>
+
+        <a href="#" class="footer-contact-btn">
+          <img src="img/footer/contact.svg" alt="" />
+          Hubungi Kami
+        </a>
+      </div>
+    </div>
+
+    <!-- Feature strip -->
+    <div class="footer__features">
+      <div class="footer-feature">
+        <img src="img/footer/delivery.svg" alt="" />
+        <span>Pengiriman 1-2 jam</span>
+      </div>
+      <div class="footer-feature">
+        <img src="img/footer/quality.svg" alt="" />
+        <span>Jaminan kualitas</span>
+      </div>
+      <div class="footer-feature">
+        <img src="img/footer/service.svg" alt="" />
+        <span>24/7 jasa antar</span>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer__bottom">
+      <p>© 2026 UNI Mart. Semua hak cipta dilindungi.</p>
+      <p>Dibuat dengan ❤ untuk pelanggan setia.</p>
+    </div>
+  </footer>
+
+  <!-- Drawer mounts -->
+  <div id="cart-drawer-mount"></div>
+  <div id="wishlist-drawer-mount"></div>
+
+  <script src="produk.js"></script>
+</body>
+</html>

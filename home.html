@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNIMart – Belanja Kebutuhan Harian</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="main.css" />
+</head>
+<body>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav class="navbar">
+    <div class="navbar__logo">
+      <img src="logo/Logo-primary.svg" alt="UNIMart Logo" />
+    </div>
+
+    <ul class="navbar__links">
+      <li><a href="home.html" class="active">Beranda</a></li>
+      <li><a href="produk.html">Produk</a></li>
+      <li><a href="lokasi.html">Lokasi</a></li>
+    </ul>
+
+    <div class="navbar__icons">
+      <button class="icon-btn" aria-label="Wishlist">
+        <img src="icon/wishlist.svg" alt="Wishlist" />
+        <span class="icon-badge">0</span>
+      </button>
+      <button class="icon-btn" aria-label="Keranjang">
+        <img src="icon/cart.svg" alt="Cart" />
+        <span class="icon-badge">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero">
+    <img class="hero__product"
+         src="img/hero/Hero.png"
+         alt="Produk segar" />
+
+    <div class="hero__content">
+      <h1 class="hero__headline">Dari Tangan Kami<br>Ke Rumahmu</h1>
+
+      <form class="hero__search" role="search" onsubmit="const q=this.querySelector('input').value.trim();if(q){window.location='produk.html?q='+encodeURIComponent(q);}return false;">
+        <input type="text" placeholder="Cari produk" aria-label="Cari produk" />
+        <button class="hero__search-btn" type="submit" aria-label="Cari">
+          <img src="icon/search.svg" alt="" />
+        </button>
+      </form>
+
+      <div class="hero__badges">
+        <div class="hero__badge">
+          <img src="icon/delivery.svg" alt="" />
+          <span>Pengiriman 2-4 jam</span>
+        </div>
+        <div class="hero__badge">
+          <img src="icon/quality.svg" alt="" />
+          <span>Jaminan Kualitas</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SERVICES ═══ -->
+  <section class="services">
+    <div class="services__inner">
+
+      <!-- Card 1 -->
+      <div class="service-card">
+        <div class="service-card__illustration">
+          <img src="img/service/1.png" alt="" />
+        </div>
+        <h3 class="service-card__title">Asuransi Kualitas</h3>
+        <p class="service-card__body">Kami memastikan setiap produk yang Anda terima telah melalui sortir ketat. Segar dari sumbernya, aman sampai di dapur Anda. Jika produk tidak layak, kami ganti 100%.</p>
+      </div>
+
+      <!-- Arrow 1 -->
+      <div class="services__arrow">
+        <svg viewBox="0 0 172 37" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 18.5 Q86 0 172 18.5" stroke="#05a845" stroke-width="2.5" fill="none" stroke-dasharray="6 4"/>
+          <polygon points="162,13 172,18.5 162,24" fill="#05a845"/>
+        </svg>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="service-card">
+        <div class="service-card__illustration">
+          <img src="img/service/2.png" alt="" />
+        </div>
+        <h3 class="service-card__title">Pesan-Antar dari 1-2 jam</h3>
+        <p class="service-card__body">Tak perlu menunggu lama. Kurir kami siap mengantarkan belanjaan harian Anda dalam waktu 1 hingga 2 jam langsung ke depan pintu rumah.</p>
+      </div>
+
+      <!-- Arrow 2 -->
+      <div class="services__arrow">
+        <svg viewBox="0 0 172 37" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 18.5 Q86 0 172 18.5" stroke="#05a845" stroke-width="2.5" fill="none" stroke-dasharray="6 4"/>
+          <polygon points="162,13 172,18.5 162,24" fill="#05a845"/>
+        </svg>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="service-card">
+        <div class="service-card__illustration">
+            <img src="img/service/3.png" alt="" />
+        </div>
+        <h3 class="service-card__title">Bayar di Tempat</h3>
+        <p class="service-card__body">Belanja lebih tenang dengan sistem pembayaran di tempat. Cek dulu barangnya, pastikan semua pesanan lengkap, baru lakukan pembayaran kepada kurir kami.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ POPULAR CATEGORIES ═══ -->
+  <section class="categories">
+    <h2 class="categories__title">Sedia</h2>
+    <div class="categories__grid">
+
+      <div class="category-card">
+        <p class="category-card__label">Sembako</p>
+        <div class="category-card__img-wrap">
+          <img src="img/home/sembako.png" alt="Sembako" />
+        </div>
+        <div class="category-card__bar"></div>
+      </div>
+
+      <div class="category-card">
+        <p class="category-card__label">Kebutuhan Rumah Tangga</p>
+        <div class="category-card__img-wrap">
+          <img src="img/home/kebutuhanrt.png" alt="Kebutuhan Rumah Tangga" />
+        </div>
+        <div class="category-card__bar"></div>
+      </div>
+
+      <div class="category-card">
+        <p class="category-card__label">Makanan</p>
+        <div class="category-card__img-wrap">
+          <img src="img/home/makanan.png" alt="Makanan" />
+        </div>
+        <div class="category-card__bar"></div>
+      </div>
+
+      <div class="category-card">
+        <p class="category-card__label">Minuman</p>
+        <div class="category-card__img-wrap">
+          <img src="img/home/minuman.png" alt="Minuman" />
+        </div>
+        <div class="category-card__bar"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <!-- Wave top decoration -->
+    <div class="footer__wave">
+      <img src="img/footer/Building.svg" alt="" />
+    </div>
+
+    <!-- Main columns -->
+    <div class="footer__main">
+      <!-- Column 1: Brand -->
+      <div class="footer-col">
+        <img class="footer-col__logo"
+             src="logo/Logo-secondary.svg"
+             alt="UNIMart" />
+        <p class="footer-col__desc">
+          Tempat belanja kebutuhan harian Anda dengan harga ramah dan kualitas terjamin.
+          Melayani sepenuh hati sejak tahun 2019.
+        </p>
+      </div>
+
+      <!-- Column 2: Belanja -->
+      <div class="footer-col">
+        <h4>Belanja</h4>
+        <ul>
+          <li><a href="#">Semua Kategori</a></li>
+          <li><a href="#">Promo Mingguan</a></li>
+          <li><a href="#">Produk Terbaru</a></li>
+          <li><a href="#">Best Seller</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Bantuan -->
+      <div class="footer-col">
+        <h4>Bantuan</h4>
+        <ul>
+          <li><a href="#">Pusat Bantuan</a></li>
+          <li><a href="#">Status Pesanan</a></li>
+          <li><a href="#">Pengiriman</a></li>
+          <li><a href="#">Pengembalian</a></li>
+          <li><a href="#">Syarat &amp; Ketentuan</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Hubungi Kami -->
+      <div class="footer-col">
+        <h4>Hubungi Kami</h4>
+
+        <div class="footer-contact-item">
+          <img src="img/footer/location.svg" alt="" />
+          <span>Jl. Durian Raya Blok E / 5, RT.02/RW.12, Cilebut Tim., Kec. Sukaraja, Kabupaten Bogor, Jawa Barat 16710</span>
+        </div>
+        <div class="footer-contact-item">
+          <img src="img/footer/phone.svg" alt="" />
+          <span>+62 21 5500 1234</span>
+        </div>
+        <div class="footer-contact-item">
+          <img src="img/footer/email.svg" alt="" />
+          <span>unimart@example.com</span>
+        </div>
+
+        <a href="#" class="footer-contact-btn">
+          <img src="img/footer/contact.svg" alt="" />
+          Hubungi Kami
+        </a>
+      </div>
+    </div>
+
+    <!-- Feature strip -->
+    <div class="footer__features">
+      <div class="footer-feature">
+        <img src="img/footer/delivery.svg" alt="" />
+        <span>Pengiriman 1-2 jam</span>
+      </div>
+      <div class="footer-feature">
+        <img src="img/footer/quality.svg" alt="" />
+        <span>Jaminan kualitas</span>
+      </div>
+      <div class="footer-feature">
+        <img src="img/footer/service.svg" alt="" />
+        <span>24/7 jasa antar</span>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer__bottom">
+      <p>© 2026 UNI Mart. Semua hak cipta dilindungi.</p>
+      <p>Dibuat dengan ❤ untuk pelanggan setia.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

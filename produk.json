@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "nama": "Beras Premium Putih Pandan Wangi",
+    "berat": "5 kg",
+    "harga": 78000,
+    "kategori": "beras",
+    "img": "https://www.figma.com/api/mcp/asset/b54bb736-0bb7-4533-bd82-444072d826e2"
+  },
+  {
+    "id": 2,
+    "nama": "Minyak Goreng Kelapa Sawit Bimoli",
+    "berat": "2 L",
+    "harga": 38500,
+    "kategori": "minyak-bumbu",
+    "img": "https://www.figma.com/api/mcp/asset/35ba7119-a317-4e83-b512-86cf989bf828"
+  },
+  {
+    "id": 3,
+    "nama": "Air Mineral Botol Aqua",
+    "berat": "600 ml",
+    "harga": 4500,
+    "kategori": "minuman",
+    "img": "https://www.figma.com/api/mcp/asset/4f1c6b3b-f90e-46c6-b2f4-1120fc19fb30"
+  },
+  {
+    "id": 4,
+    "nama": "Wafer Cokelat Renyah Nabati",
+    "berat": "145 g",
+    "harga": 12500,
+    "kategori": "snack",
+    "img": "https://www.figma.com/api/mcp/asset/6c8ab4e1-a6a8-463e-925d-de51cf932ddc"
+  },
+  {
+    "id": 5,
+    "nama": "Minuman Cola Kaleng Coca-Cola",
+    "berat": "330 ml",
+    "harga": 7000,
+    "kategori": "minuman",
+    "img": "https://www.figma.com/api/mcp/asset/03054e65-56ba-4586-9290-7ae8d0eeffb4"
+  },
+  {
+    "id": 6,
+    "nama": "Gula Pasir Halus Gulaku",
+    "berat": "1 kg",
+    "harga": 16500,
+    "kategori": "gula-permen",
+    "img": "https://www.figma.com/api/mcp/asset/952ff48f-2ecd-4665-b6ce-be394a421738"
+  },
+  {
+    "id": 7,
+    "nama": "Kopi Bubuk Original Kapal Api",
+    "berat": "195 g",
+    "harga": 19500,
+    "kategori": "kopi-teh",
+    "img": "https://www.figma.com/api/mcp/asset/ba8d468b-221c-4bca-ace4-1d3406db7c60"
+  },
+  {
+    "id": 8,
+    "nama": "Susu UHT Full Cream Ultra Milk",
+    "berat": "1 L",
+    "harga": 18900,
+    "kategori": "susu",
+    "img": "https://www.figma.com/api/mcp/asset/9246ca90-63a0-45c3-9ab0-b314d39892c7"
+  },
+  {
+    "id": 9,
+    "nama": "Keripik Kentang Asin Chitato",
+    "berat": "75 g",
+    "harga": 10500,
+    "kategori": "snack",
+    "img": "https://www.figma.com/api/mcp/asset/6aeb09a9-754f-4090-b87c-4a17e3f5f87c"
+  },
+  {
+    "id": 10,
+    "nama": "Teh Celup Aroma Melati Sariwangi",
+    "berat": "25 sachet",
+    "harga": 9800,
+    "kategori": "kopi-teh",
+    "img": "https://www.figma.com/api/mcp/asset/cc8c072e-115e-49b7-a184-b1368c888eb7"
+  },
+  {
+    "id": 11,
+    "nama": "Cokelat Susu Batang SilverQueen",
+    "berat": "65 g",
+    "harga": 14500,
+    "kategori": "snack",
+    "img": "https://www.figma.com/api/mcp/asset/aa656800-6634-4179-98d8-6c1f3eb3d5f0"
+  },
+  {
+    "id": 12,
+    "nama": "Beras Organik Merah Tani Sehat",
+    "berat": "2 kg",
+    "harga": 45000,
+    "kategori": "beras",
+    "img": "https://www.figma.com/api/mcp/asset/3b9fe58a-b7ec-4b3b-a68a-da265ab49d25"
+  }
+]

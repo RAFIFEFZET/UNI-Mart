@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lokasi – UNIMart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="main.css" />
+</head>
+<body>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav class="navbar">
+    <div class="navbar__logo">
+      <img src="logo/Logo-primary.svg" alt="UNIMart Logo" />
+    </div>
+
+    <ul class="navbar__links">
+      <li><a href="home.html">Beranda</a></li>
+      <li><a href="produk.html">Produk</a></li>
+      <li><a href="lokasi.html" class="active">Lokasi</a></li>
+    </ul>
+
+    <div class="navbar__icons">
+      <button class="icon-btn" aria-label="Wishlist">
+        <img src="icon/wishlist.svg" alt="Wishlist" />
+        <span class="icon-badge">0</span>
+      </button>
+      <button class="icon-btn" aria-label="Keranjang">
+        <img src="icon/cart.svg" alt="Cart" />
+        <span class="icon-badge">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══ HERO (Lokasi) ═══ -->
+  <section class="hero hero--lokasi">
+    <img class="hero__product" src="img/hero/Hero.png" alt="" />
+    <div class="hero__content hero__content--catalog">
+      <h1 class="hero__headline hero__headline--catalog">Lokasi</h1>
+    </div>
+  </section>
+
+  <!-- ═══ MAPS SECTION ═══ -->
+  <section class="lokasi-section">
+    <div class="lokasi-container">
+
+      <!-- Full-width Map Embed -->
+      <div class="lokasi-map-wrap">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3963.9415276957698!2d106.80289169999999!3d-6.5290696!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69c32fbc140db1%3A0xbe5921f766baefb!2sUNI%20Mart!5e0!3m2!1sen!2sid!4v1779526004324!5m2!1sen!2sid"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Peta lokasi UNIMart"></iframe>
+      </div>
+
+      <!-- Bottom: Info (left) + Store Image (right) -->
+      <div class="lokasi-bottom-grid">
+
+        <!-- LEFT: Info & Contacts -->
+        <div class="lokasi-info">
+          <h2 class="lokasi-info__title">Lokasi Kami</h2>
+          <p class="lokasi-info__desc">
+            Datanglah mengunjungi kami di lokasi kami yang penuh warna di mana kami
+            menawarkan pilihan produk yang unik! Toko kami telah menjadi bagian penting
+            dalam komunitas, dan kami tidak sabar untuk menyambut Anda di pintu kami.
+          </p>
+
+          <div class="lokasi-contacts">
+
+            <!-- Address -->
+            <div class="lokasi-contact-item">
+              <div class="lokasi-contact-item__icon">
+                <img class="icon-bg"
+                     src="icon/icon-bg.svg"
+                     alt="" />
+                <img class="icon-fg"
+                     src="icon/location.svg"
+                     alt="" />
+              </div>
+              <div class="lokasi-contact-item__text">
+                <p class="lokasi-contact-item__label">Alamat</p>
+                <p class="lokasi-contact-item__value">Jl. Durian Raya Blok E / 5, RT.02/RW.12, Cilebut Tim., Kec. Sukaraja, Kabupaten Bogor, Jawa Barat 16710</p>
+              </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="lokasi-contact-item">
+              <div class="lokasi-contact-item__icon">
+                <img class="icon-bg"
+                     src="icon/icon-bg.svg"
+                     alt="" />
+                <img class="icon-fg"
+                     src="icon/phone.svg"
+                     alt="" />
+              </div>
+              <div class="lokasi-contact-item__text">
+                <p class="lokasi-contact-item__label">Nomor Telepon</p>
+                <p class="lokasi-contact-item__value">+62 21 5500 1234</p>
+              </div>
+            </div>
+
+            <!-- E-mail -->
+            <div class="lokasi-contact-item">
+              <div class="lokasi-contact-item__icon">
+                <img class="icon-bg"
+                     src="icon/icon-bg.svg"
+                     alt="" />
+                <img class="icon-fg"
+                     src="icon/email.svg"
+                     alt="" />
+              </div>
+              <div class="lokasi-contact-item__text">
+                <p class="lokasi-contact-item__label">E-mail</p>
+                <p class="lokasi-contact-item__value">unimart@example.com</p>
+              </div>
+            </div>
+
+          </div><!-- /lokasi-contacts -->
+        </div><!-- /lokasi-info -->
+
+        <!-- RIGHT: Store Photo -->
+        <div class="lokasi-store-img-wrap">
+          <img
+            src="img/location/store.webp"
+            alt="Tampak dalam toko UNIMart"
+            class="lokasi-store-img" />
+        </div>
+
+      </div><!-- /lokasi-bottom-grid -->
+    </div><!-- /lokasi-container -->
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <!-- Wave top decoration -->
+    <div class="footer__wave">
+      <img src="img/footer/Building.svg" alt="" />
+    </div>
+
+    <!-- Main columns -->
+    <div class="footer__main">
+      <!-- Column 1: Brand -->
+      <div class="footer-col">
+        <img class="footer-col__logo"
+             src="logo/Logo-secondary.svg"
+             alt="UNIMart" />
+        <p class="footer-col__desc">
+          Tempat belanja kebutuhan harian Anda dengan harga ramah dan kualitas terjamin.
+          Melayani sepenuh hati sejak tahun 2019.
+        </p>
+      </div>
+
+      <!-- Column 2: Belanja -->
+      <div class="footer-col">
+        <h4>Belanja</h4>
+        <ul>
+          <li><a href="#">Semua Kategori</a></li>
+          <li><a href="#">Promo Mingguan</a></li>
+          <li><a href="#">Produk Terbaru</a></li>
+          <li><a href="#">Best Seller</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Bantuan -->
+      <div class="footer-col">
+        <h4>Bantuan</h4>
+        <ul>
+          <li><a href="#">Pusat Bantuan</a></li>
+          <li><a href="#">Status Pesanan</a></li>
+          <li><a href="#">Pengiriman</a></li>
+          <li><a href="#">Pengembalian</a></li>
+          <li><a href="#">Syarat &amp; Ketentuan</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Hubungi Kami -->
+      <div class="footer-col">
+        <h4>Hubungi Kami</h4>
+
+        <div class="footer-contact-item">
+          <img src="img/footer/location.svg" alt="" />
+          <span>Jl. Durian Raya Blok E / 5, RT.02/RW.12, Cilebut Tim., Kec. Sukaraja, Kabupaten Bogor, Jawa Barat 16710</span>
+        </div>
+        <div class="footer-contact-item">
+          <img src="img/footer/phone.svg" alt="" />
+          <span>+62 21 5500 1234</span>
+        </div>
+        <div class="footer-contact-item">
+          <img src="img/footer/email.svg" alt="" />
+          <span>unimart@example.com</span>
+        </div>
+
+        <a href="#" class="footer-contact-btn">
+          <img src="img/footer/contact.svg" alt="" />
+          Hubungi Kami
+        </a>
+      </div>
+    </div>
+
+    <!-- Feature strip -->
+    <div class="footer__features">
+      <div class="footer-feature">
+        <img src="img/footer/delivery.svg" alt="" />
+        <span>Pengiriman 1-2 jam</span>
+      </div>
+      <div class="footer-feature">
+        <img src="img/footer/quality.svg" alt="" />
+        <span>Jaminan kualitas</span>
+      </div>
+      <div class="footer-feature">
+        <img src="img/footer/service.svg" alt="" />
+        <span>24/7 jasa antar</span>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer__bottom">
+      <p>© 2026 UNI Mart. Semua hak cipta dilindungi.</p>
+      <p>Dibuat dengan ❤ untuk pelanggan setia.</p>
+    </div>
+  </footer> 
+
+</body>
+</html>
