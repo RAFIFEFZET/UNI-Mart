@@ -69,8 +69,8 @@ async function loadDrawers() {
     } catch { /* silently skip */ }
   };
   await Promise.all([
-    inject('cart-drawer.html',     'cart-drawer-mount'),
-    inject('wishlist-drawer.html', 'wishlist-drawer-mount'),
+    inject('components/cart-drawer.html',     'cart-drawer-mount'),
+    inject('components/wishlist-drawer.html', 'wishlist-drawer-mount'),
   ]);
   bindDrawerEvents();
   renderCart();
