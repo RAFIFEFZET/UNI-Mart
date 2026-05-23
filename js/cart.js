@@ -225,7 +225,7 @@ function saveWishlist() { localStorage.setItem('unimart-wishlist', JSON.stringif
 function updateBadges() {
   const cartBadge     = document.querySelector('#cartBtn .icon-badge');
   const wishlistBadge = document.querySelector('#wishlistBtn .icon-badge');
-  if (cartBadge)     cartBadge.textContent     = cartItems.reduce((s, i) => s + i.qty, 0);
+  if (cartBadge)     cartBadge.textContent     = cartItems.length;
   if (wishlistBadge) wishlistBadge.textContent = wishlistItems.length;
 }
 
