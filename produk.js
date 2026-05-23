@@ -1,7 +1,19 @@
 // ═══════════════════════════════════════════════════════
 //  produk.js — render, filter, sort, paginate
-//  Requires: produk.json & Live Server (fetch needs HTTP)
+//  Requires: config.js (JSONBin credentials)
 // ═══════════════════════════════════════════════════════
+
+// ─── JSONBin helpers ─────────────────────────────────────
+const JSONBIN_BASE = 'https://api.jsonbin.io/v3/b';
+
+async function fetchProducts() {
+  const res = await fetch(`${JSONBIN_BASE}/${JSONBIN_BIN_ID}/latest`, {
+    headers: { 'X-Master-Key': JSONBIN_API_KEY }
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const json = await res.json();
+  return json.record; // JSONBin wraps data in { record: [...] }
+}
 
 const PER_PAGE = 8;
 
@@ -25,13 +37,11 @@ const ICON_ADD      = 'https://www.figma.com/api/mcp/asset/6dc85bdd-1485-4391-b5
 // ─── INIT ────────────────────────────────────────────────
 async function init() {
   try {
-    const res = await fetch('produk.json');
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    allProducts = await res.json();
+    allProducts = await fetchProducts();
   } catch (err) {
     document.getElementById('product-cards-container').innerHTML =
       `<p style="grid-column:1/-1;padding:40px 0;text-align:center;color:#c00;">
-         Gagal memuat produk. Buka halaman via <strong>Live Server</strong> (bukan file://).
+         Gagal memuat produk. Periksa koneksi atau konfigurasi <strong>config.js</strong>.
        </p>`;
     return;
   }

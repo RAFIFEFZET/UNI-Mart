@@ -4,7 +4,7 @@
     "nama": "Beras Premium Putih Pandan Wangi",
     "berat": "5 kg",
     "harga": 78000,
-    "kategori": "beras",
+    "kategori": "sembako",
     "img": "https://www.figma.com/api/mcp/asset/b54bb736-0bb7-4533-bd82-444072d826e2"
   },
   {
@@ -12,7 +12,7 @@
     "nama": "Minyak Goreng Kelapa Sawit Bimoli",
     "berat": "2 L",
     "harga": 38500,
-    "kategori": "minyak-bumbu",
+    "kategori": "sembako",
     "img": "https://www.figma.com/api/mcp/asset/35ba7119-a317-4e83-b512-86cf989bf828"
   },
   {
@@ -44,7 +44,7 @@
     "nama": "Gula Pasir Halus Gulaku",
     "berat": "1 kg",
     "harga": 16500,
-    "kategori": "gula-permen",
+    "kategori": "sembako",
     "img": "https://www.figma.com/api/mcp/asset/952ff48f-2ecd-4665-b6ce-be394a421738"
   },
   {
@@ -52,7 +52,7 @@
     "nama": "Kopi Bubuk Original Kapal Api",
     "berat": "195 g",
     "harga": 19500,
-    "kategori": "kopi-teh",
+    "kategori": "bahan-seduh",
     "img": "https://www.figma.com/api/mcp/asset/ba8d468b-221c-4bca-ace4-1d3406db7c60"
   },
   {
@@ -60,7 +60,7 @@
     "nama": "Susu UHT Full Cream Ultra Milk",
     "berat": "1 L",
     "harga": 18900,
-    "kategori": "susu",
+    "kategori": "minuman",
     "img": "https://www.figma.com/api/mcp/asset/9246ca90-63a0-45c3-9ab0-b314d39892c7"
   },
   {
@@ -76,7 +76,7 @@
     "nama": "Teh Celup Aroma Melati Sariwangi",
     "berat": "25 sachet",
     "harga": 9800,
-    "kategori": "kopi-teh",
+    "kategori": "bahan-seduh",
     "img": "https://www.figma.com/api/mcp/asset/cc8c072e-115e-49b7-a184-b1368c888eb7"
   },
   {
@@ -92,7 +92,7 @@
     "nama": "Beras Organik Merah Tani Sehat",
     "berat": "2 kg",
     "harga": 45000,
-    "kategori": "beras",
+    "kategori": "sembako",
     "img": "https://www.figma.com/api/mcp/asset/3b9fe58a-b7ec-4b3b-a68a-da265ab49d25"
   }
 ]
