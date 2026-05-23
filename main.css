@@ -1641,3 +1641,109 @@ footer {
 @media (max-width: 480px) {
   .drawer { width: 100vw; }
 }
+
+/* ─── MOBILE NAVBAR ─────────────────────────────────────── */
+.navbar__hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+.navbar__hamburger:hover { background: #f0faf4; }
+.navbar__hamburger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: #0b2545;
+  border-radius: 2px;
+}
+
+@media (max-width: 768px) {
+  .navbar__hamburger { display: flex; }
+}
+
+/* Mobile menu — overlay + slide-in panel */
+.navbar__mobile-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 37, 69, 0.4);
+  z-index: 1100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.navbar__mobile.open .navbar__mobile-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+.navbar__mobile-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 280px;
+  height: 100dvh;
+  background: #fff;
+  z-index: 1101;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -4px 0 24px rgba(11, 37, 69, 0.15);
+  transform: translateX(100%);
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.navbar__mobile.open .navbar__mobile-panel {
+  transform: translateX(0);
+}
+.navbar__mobile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid #e6ebf2;
+}
+.navbar__mobile-header img { height: 30px; }
+.navbar__mobile-close {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: #f5f7fa;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+.navbar__mobile-close:hover { background: #e6ebf2; }
+.navbar__mobile-links {
+  list-style: none;
+  padding: 12px 0;
+  flex: 1;
+}
+.navbar__mobile-links li a {
+  display: block;
+  padding: 14px 24px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #0b2545;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+  border-right: 3px solid transparent;
+}
+.navbar__mobile-links li a:hover {
+  background: #f0faf4;
+  color: #05a845;
+}
+.navbar__mobile-links li a.active {
+  background: #f0faf4;
+  color: #05a845;
+  font-weight: 600;
+  border-right-color: #05a845;
+}

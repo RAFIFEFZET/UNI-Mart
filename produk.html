@@ -12,28 +12,7 @@
 <body>
 
   <!-- ═══ NAVBAR ═══ -->
-  <nav class="navbar">
-    <div class="navbar__logo">
-      <img src="logo/Logo-primary.svg" alt="UNIMart Logo" />
-    </div>
-
-    <ul class="navbar__links">
-      <li><a href="home.html">Beranda</a></li>
-      <li><a href="produk.html" class="active">Produk</a></li>
-      <li><a href="lokasi.html">Lokasi</a></li>
-    </ul>
-
-    <div class="navbar__icons">
-      <button class="icon-btn" id="wishlistBtn" aria-label="Wishlist">
-        <img src="icon/wishlist.svg" alt="Wishlist" />
-        <span class="icon-badge">0</span>
-      </button>
-      <button class="icon-btn" id="cartBtn" aria-label="Keranjang">
-        <img src="icon/cart.svg" alt="Cart" />
-        <span class="icon-badge">0</span>
-      </button>
-    </div>
-  </nav>
+  <div id="navbar-mount"></div>
 
   <!-- ═══ HERO (Katalog) ═══ -->
   <section class="hero hero--catalog">
@@ -314,6 +293,7 @@
   <div id="cart-drawer-mount"></div>
   <div id="wishlist-drawer-mount"></div>
 
+  <script src="navbar.js"></script>
   <script src="produk.js"></script>
 </body>
 </html>

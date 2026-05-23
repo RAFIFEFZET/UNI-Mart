@@ -259,6 +259,9 @@ function updateCategoryCounts() {
 
 // ─── DRAWERS ─────────────────────────────────────────────
 async function loadDrawers() {
+  // Tunggu navbar selesai di-inject sebelum bind event cartBtn/wishlistBtn
+  if (window.navbarReady) await window.navbarReady;
+
   const inject = async (url, mountId) => {
     try {
       const res = await fetch(url);
