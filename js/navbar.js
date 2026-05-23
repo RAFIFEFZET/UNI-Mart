@@ -1,9 +1,9 @@
-window.navbarReady = (async function () {
+﻿window.navbarReady = (async function () {
   const mount = document.getElementById('navbar-mount');
   if (!mount) return;
 
   try {
-    const res = await fetch('navbar.html');
+    const res = await fetch('components/navbar.html');
     if (!res.ok) return;
     mount.outerHTML = await res.text();
   } catch { return; }

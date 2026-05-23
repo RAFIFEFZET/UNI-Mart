@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="main.css" />
+  <link rel="stylesheet" href="css/main.css" />
 </head>
 <body>
 
@@ -26,17 +26,17 @@
       <form class="hero__search" role="search" onsubmit="const q=this.querySelector('input').value.trim();if(q){window.location='produk.html?q='+encodeURIComponent(q);}return false;">
         <input type="text" placeholder="Cari produk" aria-label="Cari produk" />
         <button class="hero__search-btn" type="submit" aria-label="Cari">
-          <img src="icon/search.svg" alt="" />
+          <img src="img/icon/search.svg" alt="" />
         </button>
       </form>
 
       <div class="hero__badges">
         <div class="hero__badge">
-          <img src="icon/delivery.svg" alt="" />
+          <img src="img/icon/delivery.svg" alt="" />
           <span>Pengiriman 2-4 jam</span>
         </div>
         <div class="hero__badge">
-          <img src="icon/quality.svg" alt="" />
+          <img src="img/icon/quality.svg" alt="" />
           <span>Jaminan Kualitas</span>
         </div>
       </div>
@@ -136,7 +136,12 @@
   <!-- ═══ FOOTER ═══ -->
   <div id="footer-mount"></div>
 
-  <script src="navbar.js"></script>
-  <script src="footer.js"></script>
+  <div id="cart-drawer-mount"></div>
+  <div id="wishlist-drawer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/footer.js"></script>
+  <script src="js/cart.js"></script>
 </body>
 </html>
