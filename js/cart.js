@@ -28,6 +28,22 @@ function bindDrawerEvents() {
     if (e.target.closest('.drawer__checkout-btn')) showCheckoutStep();
   });
 
+  // Checkout step 2 — delegate on cartDrawer to avoid ID-lookup timing issues
+  document.getElementById('cartDrawer').addEventListener('click', e => {
+    if (e.target.closest('#checkoutBack')) { showCartStep(); return; }
+    if (e.target.closest('#cartClose2'))   { closeCart();   return; }
+    if (!e.target.closest('#btnOrder'))    return;
+    const nama   = document.getElementById('coNama').value.trim();
+    const alamat = document.getElementById('coAlamat').value.trim();
+    const isBP1  = document.getElementById('coBP1').checked;
+    if (!nama)   { document.getElementById('coNama').focus();   return; }
+    if (!alamat) { document.getElementById('coAlamat').focus(); return; }
+    checkoutViaWhatsApp(nama, alamat, isBP1);
+  });
+  document.getElementById('cartDrawer').addEventListener('change', e => {
+    if (e.target.id === 'coBP1') updateOngkirBadge();
+  });
+
   // Cart items — event delegation
   document.getElementById('cartBody').addEventListener('click', e => {
     const id = parseInt(e.target.closest('[data-id]')?.dataset.id, 10);
@@ -154,23 +170,6 @@ function showCheckoutStep() {
   const step2 = document.getElementById('checkoutStep');
   step2.style.display = 'flex';
   updateOngkirBadge();
-
-  // Back button
-  document.getElementById('checkoutBack').onclick = showCartStep;
-  document.getElementById('cartClose2').onclick   = closeCart;
-
-  // Live ongkir update
-  document.getElementById('coBP1').onchange = updateOngkirBadge;
-
-  // Pesan button
-  document.getElementById('btnOrder').onclick = () => {
-    const nama   = document.getElementById('coNama').value.trim();
-    const alamat = document.getElementById('coAlamat').value.trim();
-    const isBP1  = document.getElementById('coBP1').checked;
-    if (!nama)   { document.getElementById('coNama').focus();   return; }
-    if (!alamat) { document.getElementById('coAlamat').focus(); return; }
-    checkoutViaWhatsApp(nama, alamat, isBP1);
-  };
 }
 
 function showCartStep() {
