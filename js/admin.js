@@ -12,6 +12,7 @@ let products        = [];
 let uploadedImageUrl = '';
 let adminPage       = 1;
 let activeFilter    = 'semua';
+let selectedIds     = new Set();
 const ADMIN_PER_PAGE = 8;
 
 // ─── Auth ────────────────────────────────────────────────
@@ -141,13 +142,14 @@ function renderTable() {
 
   const tbody = document.getElementById('adminTableBody');
   if (!filtered.length) {
-    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:32px;color:#9aa3b2;">Tidak ada produk.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:32px;color:#9aa3b2;">Tidak ada produk.</td></tr>`;
     document.getElementById('adminPagination').innerHTML = '';
     return;
   }
 
   tbody.innerHTML = page.map(p => `
     <tr>
+      <td class="td-check"><input type="checkbox" id="chk-${p.id}" ${selectedIds.has(p.id) ? 'checked' : ''} onchange="toggleSelect(${p.id})" /></td>
       <td class="td-img"><img src="${p.img || ''}" alt="${p.nama}" onerror="this.style.display='none'" /></td>
       <td class="td-name">${p.nama}</td>
       <td>${p.berat}</td>
@@ -159,6 +161,16 @@ function renderTable() {
       </div></td>
     </tr>
   `).join('');
+
+  // Update checkAll state
+  const pageIds = page.map(p => p.id);
+  const checkedOnPage = pageIds.filter(id => selectedIds.has(id));
+  const checkAllEl = document.getElementById('checkAll');
+  if (checkAllEl) {
+    checkAllEl.checked       = checkedOnPage.length === pageIds.length && pageIds.length > 0;
+    checkAllEl.indeterminate = checkedOnPage.length > 0 && checkedOnPage.length < pageIds.length;
+  }
+  updateBulkUI();
 
   renderPagination(totalPages);
 }
@@ -183,6 +195,68 @@ function renderPagination(totalPages) {
 function goPage(n) {
   adminPage = n;
   renderTable();
+}
+
+// ─── Bulk select & delete ─────────────────────────────────
+function toggleSelect(id) {
+  if (selectedIds.has(id)) {
+    selectedIds.delete(id);
+  } else {
+    selectedIds.add(id);
+  }
+  // Update checkAll state
+  const filtered = getFiltered();
+  const start = (adminPage - 1) * ADMIN_PER_PAGE;
+  const pageIds = filtered.slice(start, start + ADMIN_PER_PAGE).map(p => p.id);
+  const checkedOnPage = pageIds.filter(id => selectedIds.has(id));
+  const checkAllEl = document.getElementById('checkAll');
+  if (checkAllEl) {
+    checkAllEl.checked       = checkedOnPage.length === pageIds.length && pageIds.length > 0;
+    checkAllEl.indeterminate = checkedOnPage.length > 0 && checkedOnPage.length < pageIds.length;
+  }
+  updateBulkUI();
+}
+
+function toggleSelectAll(cb) {
+  const filtered = getFiltered();
+  const start = (adminPage - 1) * ADMIN_PER_PAGE;
+  const page  = filtered.slice(start, start + ADMIN_PER_PAGE);
+  page.forEach(p => {
+    if (cb.checked) selectedIds.add(p.id);
+    else selectedIds.delete(p.id);
+    const chk = document.getElementById(`chk-${p.id}`);
+    if (chk) chk.checked = cb.checked;
+  });
+  updateBulkUI();
+}
+
+function updateBulkUI() {
+  const btn = document.getElementById('btnBulkDel');
+  const count = selectedIds.size;
+  if (count > 0) {
+    btn.classList.add('visible');
+    document.getElementById('selectedCount').textContent = count;
+  } else {
+    btn.classList.remove('visible');
+  }
+}
+
+async function bulkDelete() {
+  const count = selectedIds.size;
+  if (!count) return;
+  if (!confirm(`Hapus ${count} produk yang dipilih? Tindakan ini tidak dapat dibatalkan.`)) return;
+
+  products = products.filter(p => !selectedIds.has(p.id));
+  selectedIds.clear();
+
+  try {
+    await saveToJsonBin();
+    renderTable();
+    showToast(`${count} produk berhasil dihapus.`);
+  } catch (err) {
+    showToast('Gagal menghapus: ' + err.message);
+    await loadProducts();
+  }
 }
 
 // ─── Modal open / close ───────────────────────────────────
