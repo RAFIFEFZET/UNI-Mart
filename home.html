@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 </head>
 <body>
 
@@ -96,40 +97,51 @@
   <!-- ═══ POPULAR CATEGORIES ═══ -->
   <section class="categories">
     <h2 class="categories__title">Sedia</h2>
-    <div class="categories__grid">
+    <div class="swiper category-swiper">
+      <div class="swiper-wrapper">
 
-      <div class="category-card">
-        <p class="category-card__label">Sembako</p>
-        <div class="category-card__img-wrap">
-          <img src="img/home/sembako.png" alt="Sembako" />
+        <div class="swiper-slide">
+          <div class="category-card">
+            <p class="category-card__label">Sembako</p>
+            <div class="category-card__img-wrap">
+              <img src="img/home/sembako.png" alt="Sembako" />
+            </div>
+            <div class="category-card__bar"></div>
+          </div>
         </div>
-        <div class="category-card__bar"></div>
-      </div>
 
-      <div class="category-card">
-        <p class="category-card__label">Kebutuhan Rumah Tangga</p>
-        <div class="category-card__img-wrap">
-          <img src="img/home/kebutuhanrt.png" alt="Kebutuhan Rumah Tangga" />
+        <div class="swiper-slide">
+          <div class="category-card">
+            <p class="category-card__label">Kebutuhan Rumah Tangga</p>
+            <div class="category-card__img-wrap">
+              <img src="img/home/kebutuhanrt.png" alt="Kebutuhan Rumah Tangga" />
+            </div>
+            <div class="category-card__bar"></div>
+          </div>
         </div>
-        <div class="category-card__bar"></div>
-      </div>
 
-      <div class="category-card">
-        <p class="category-card__label">Makanan</p>
-        <div class="category-card__img-wrap">
-          <img src="img/home/makanan.png" alt="Makanan" />
+        <div class="swiper-slide">
+          <div class="category-card">
+            <p class="category-card__label">Makanan</p>
+            <div class="category-card__img-wrap">
+              <img src="img/home/makanan.png" alt="Makanan" />
+            </div>
+            <div class="category-card__bar"></div>
+          </div>
         </div>
-        <div class="category-card__bar"></div>
-      </div>
 
-      <div class="category-card">
-        <p class="category-card__label">Minuman</p>
-        <div class="category-card__img-wrap">
-          <img src="img/home/minuman.png" alt="Minuman" />
+        <div class="swiper-slide">
+          <div class="category-card">
+            <p class="category-card__label">Minuman</p>
+            <div class="category-card__img-wrap">
+              <img src="img/home/minuman.png" alt="Minuman" />
+            </div>
+            <div class="category-card__bar"></div>
+          </div>
         </div>
-        <div class="category-card__bar"></div>
-      </div>
 
+      </div>
+      <div class="swiper-pagination"></div>
     </div>
   </section>
 
@@ -143,5 +155,27 @@
   <script src="js/navbar.js"></script>
   <script src="js/footer.js"></script>
   <script src="js/cart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    (function () {
+      let catSwiper = null;
+      function initCategorySwiper() {
+        if (window.innerWidth <= 600) {
+          if (!catSwiper) {
+            catSwiper = new Swiper('.category-swiper', {
+              effect: 'cards',
+              grabCursor: true,
+              centeredSlides: true,
+              pagination: { el: '.category-swiper .swiper-pagination', clickable: true },
+            });
+          }
+        } else {
+          if (catSwiper) { catSwiper.destroy(true, true); catSwiper = null; }
+        }
+      }
+      initCategorySwiper();
+      window.addEventListener('resize', initCategorySwiper);
+    })();
+  </script>
 </body>
 </html>

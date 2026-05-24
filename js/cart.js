@@ -142,7 +142,7 @@ function renderCart() {
       <span class="drawer__total-label">Total</span>
       <span class="drawer__total-price">Rp ${total.toLocaleString('id-ID')}</span>
     </div>
-    <button class="drawer__checkout-btn">Checkout</button>`;
+    <button class="drawer__checkout-btn">Lanjutkan</button>`;
 }
 
 function saveCart() { localStorage.setItem('unimart-cart', JSON.stringify(cartItems)); }
