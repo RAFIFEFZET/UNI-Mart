@@ -46,11 +46,21 @@ async function init() {
   updateCategoryCounts();
 
   // Baca query dari URL (misal dari search di home)
-  const qParam = new URLSearchParams(window.location.search).get('q');
+  const params = new URLSearchParams(window.location.search);
+
+  const qParam = params.get('q');
   if (qParam) {
     searchQuery = qParam.trim();
     const input = document.getElementById('searchInput');
     if (input) input.value = searchQuery;
+    applyFilters();
+  }
+
+  const sortParam = params.get('sort');
+  if (sortParam) {
+    sortBy = sortParam;
+    const select = document.getElementById('sortSelect');
+    if (select) select.value = sortBy;
     applyFilters();
   }
 
@@ -146,6 +156,7 @@ function applyFilters() {
   });
 
   switch (sortBy) {
+    case 'terbaru':     filteredProducts.sort((a, b) => b.id - a.id); break;
     case 'harga-rendah': filteredProducts.sort((a, b) => a.harga - b.harga); break;
     case 'harga-tinggi': filteredProducts.sort((a, b) => b.harga - a.harga); break;
     default: /* terbaru: urutan JSON */ break;
@@ -207,16 +218,49 @@ function renderPagination() {
 
   if (totalPages <= 1) { nav.innerHTML = ''; return; }
 
-  const prevDisabled = currentPage === 1        ? 'disabled' : '';
+  const prevDisabled = currentPage === 1         ? 'disabled' : '';
   const nextDisabled = currentPage === totalPages ? 'disabled' : '';
+
+  // Build the set of page numbers to show
+  const WINDOW = 5;
+  let pages = [];
+
+  if (totalPages <= WINDOW + 2) {
+    // Not enough pages to need ellipsis — show all
+    for (let i = 1; i <= totalPages; i++) pages.push(i);
+  } else {
+    // Always show first page
+    pages.push(1);
+
+    // Calculate window around currentPage
+    let winStart = Math.max(2, currentPage - Math.floor(WINDOW / 2));
+    let winEnd   = winStart + WINDOW - 1;
+    if (winEnd >= totalPages) {
+      winEnd   = totalPages - 1;
+      winStart = Math.max(2, winEnd - WINDOW + 1);
+    }
+
+    if (winStart > 2) pages.push('...');
+    for (let i = winStart; i <= winEnd; i++) pages.push(i);
+    if (winEnd < totalPages - 1) pages.push('...');
+
+    // Always show last page
+    pages.push(totalPages);
+  }
+
+  const ellipsis = `<span class="pagination__ellipsis">&hellip;</span>`;
 
   let html = `<button class="pagination__btn pagination__btn--nav" id="prevPage" ${prevDisabled}>&#8249;</button>`;
 
-  for (let i = 1; i <= totalPages; i++) {
-    const active      = i === currentPage ? ' active' : '';
-    const ariaCurrent = i === currentPage ? ' aria-current="page"' : '';
-    html += `<button class="pagination__btn${active}" data-page="${i}"${ariaCurrent}>${i}</button>`;
-  }
+  pages.forEach(p => {
+    if (p === '...') {
+      html += ellipsis;
+    } else {
+      const active      = p === currentPage ? ' active' : '';
+      const ariaCurrent = p === currentPage ? ' aria-current="page"' : '';
+      html += `<button class="pagination__btn${active}" data-page="${p}"${ariaCurrent}>${p}</button>`;
+    }
+  });
 
   html += `<button class="pagination__btn pagination__btn--nav" id="nextPage" ${nextDisabled}>&#8250;</button>`;
 

@@ -1208,39 +1208,19 @@ footer {
   line-height: 1.55;
 }
 
-.promo-banner__actions {
+.promo-banner__visual {
   display: flex;
-  gap: 12px;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  flex-wrap: wrap;
-  justify-content: flex-end;
 }
 
-.promo-banner__btn {
-  padding: 10px 22px;
-  border-radius: 9999px;
-  font-size: 14px;
-  font-weight: 600;
-  font-family: 'Inter', sans-serif;
-  cursor: pointer;
-  transition: opacity 0.2s;
-  white-space: nowrap;
-}
-
-.promo-banner__btn:hover {
-  opacity: 0.85;
-}
-
-.promo-banner__btn--primary {
-  background: #fff;
-  color: #ff6b35;
-  border: none;
-}
-
-.promo-banner__btn--outline {
-  background: transparent;
-  color: #fff;
-  border: 2px solid rgba(255, 255, 255, 0.75);
+.promo-banner__visual img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
 }
 
 /* ─── PAGINATION ─── */
@@ -1285,6 +1265,22 @@ footer {
   font-size: 18px;
 }
 
+.pagination__btn--nav:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pagination__ellipsis {
+  min-width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #9aa3b2;
+  user-select: none;
+}
+
 /* ─── RESPONSIVE ─── */
 @media (max-width: 1200px) {
   .hero__content {
@@ -1318,7 +1314,7 @@ footer {
   .cat-list { display: grid; grid-template-columns: repeat(3, 1fr); }
   .product-cards { grid-template-columns: repeat(2, 1fr); }
   .promo-banner { flex-direction: column; text-align: center; gap: 20px; }
-  .promo-banner__actions { justify-content: center; }
+  .promo-banner__visual img { width: 80px; height: 80px; }
   .promo-banner__desc { max-width: 100%; }
   /* lokasi page */
   .lokasi-bottom-grid { grid-template-columns: 1fr; }
@@ -1613,6 +1609,47 @@ footer {
   transition: background 0.2s;
 }
 .drawer__checkout-btn:hover { background: #048a39; }
+
+/* ─── Checkout Step 2 ─── */
+.drawer__back-btn {
+  display: flex; align-items: center; gap: 5px;
+  background: none; border: none; cursor: pointer;
+  font-size: 13px; font-weight: 600; color: #5b6a85;
+  font-family: 'Inter', sans-serif; padding: 0;
+}
+.drawer__back-btn:hover { color: #0b2545; }
+
+.co-body { display: flex; flex-direction: column; gap: 16px; }
+
+.co-field { display: flex; flex-direction: column; gap: 6px; }
+.co-field label {
+  font-size: 12px; font-weight: 600; color: #5b6a85; text-transform: uppercase; letter-spacing: .4px;
+}
+.co-field input, .co-field textarea {
+  width: 100%; padding: 10px 12px; border: 1.5px solid #e6ebf2;
+  border-radius: 10px; font-size: 14px; font-family: 'Inter', sans-serif;
+  color: #0b2545; outline: none; resize: none; box-sizing: border-box;
+  background: #fff;
+}
+.co-field input:focus, .co-field textarea:focus { border-color: #05a845; }
+
+.co-check {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; border: 1.5px solid #e6ebf2; border-radius: 10px;
+  cursor: pointer; font-size: 14px; color: #3a4a66;
+  transition: border-color .15s;
+}
+.co-check:hover { border-color: #05a845; }
+.co-check input[type=checkbox] { width: 16px; height: 16px; accent-color: #05a845; cursor: pointer; flex-shrink: 0; }
+
+.co-ongkir-badge { min-height: 32px; }
+.co-ongkir-label {
+  display: inline-block; padding: 6px 14px; border-radius: 20px;
+  background: #fdeaea; color: #c00; font-size: 13px; font-weight: 500;
+}
+.co-ongkir-label--free {
+  background: #e8f5ee; color: #048a39;
+}
 
 /* Wishlist footer */
 .drawer__move-all-btn {

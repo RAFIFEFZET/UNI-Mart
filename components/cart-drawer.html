@@ -1,16 +1,67 @@
 <div class="drawer-overlay" id="cartOverlay"></div>
 <aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Keranjang Belanja">
-  <div class="drawer__header">
-    <div class="drawer__title-row">
-      <h2 class="drawer__title">Keranjang</h2>
-      <span class="drawer__badge" id="cartBadgeDrawer">0</span>
+
+  <!-- ── STEP 1: Keranjang ── -->
+  <div id="cartStep">
+    <div class="drawer__header">
+      <div class="drawer__title-row">
+        <h2 class="drawer__title">Keranjang</h2>
+        <span class="drawer__badge" id="cartBadgeDrawer">0</span>
+      </div>
+      <button class="drawer__close" id="cartClose" aria-label="Tutup keranjang">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path d="M14 4L4 14M4 4l10 10" stroke="#0b2545" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+      </button>
     </div>
-    <button class="drawer__close" id="cartClose" aria-label="Tutup keranjang">
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-        <path d="M14 4L4 14M4 4l10 10" stroke="#0b2545" stroke-width="1.75" stroke-linecap="round"/>
-      </svg>
-    </button>
+    <div class="drawer__body" id="cartBody"></div>
+    <div class="drawer__footer" id="cartFooter"></div>
   </div>
-  <div class="drawer__body" id="cartBody"></div>
-  <div class="drawer__footer" id="cartFooter"></div>
+
+  <!-- ── STEP 2: Detail Pengiriman ── -->
+  <div id="checkoutStep" style="display:none; flex-direction:column; height:100%;">
+    <div class="drawer__header">
+      <div class="drawer__title-row">
+        <button class="drawer__back-btn" id="checkoutBack" aria-label="Kembali ke keranjang">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M11 4L5 9l6 5" stroke="#0b2545" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Kembali
+        </button>
+        <h2 class="drawer__title">Detail Pengiriman</h2>
+      </div>
+      <button class="drawer__close" id="cartClose2" aria-label="Tutup">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path d="M14 4L4 14M4 4l10 10" stroke="#0b2545" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer__body co-body">
+      <div class="co-field">
+        <label for="coNama">Nama Lengkap</label>
+        <input type="text" id="coNama" placeholder="Masukkan nama lengkap" autocomplete="name" />
+      </div>
+      <div class="co-field">
+        <label for="coAlamat">Alamat Pengiriman</label>
+        <textarea id="coAlamat" rows="3" placeholder="Jl. …, RT/RW, Kelurahan, Kota" autocomplete="street-address"></textarea>
+      </div>
+      <label class="co-check">
+        <input type="checkbox" id="coBP1" />
+        <span>Saya warga <strong>Bumi Pertiwi 1</strong></span>
+      </label>
+      <div class="co-ongkir-badge" id="coOngkirBadge"></div>
+    </div>
+
+    <div class="drawer__footer">
+      <div class="drawer__total">
+        <span class="drawer__total-label">Total Tagihan</span>
+        <span class="drawer__total-price" id="coGrandTotal"></span>
+      </div>
+      <button class="drawer__checkout-btn" id="btnOrder">
+        Pesan via WhatsApp
+      </button>
+    </div>
+  </div>
+
 </aside>

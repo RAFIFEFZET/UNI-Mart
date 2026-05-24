@@ -23,9 +23,9 @@ function bindDrawerEvents() {
   document.getElementById('cartBtn').addEventListener('click', openCart);
   document.getElementById('wishlistBtn').addEventListener('click', openWishlist);
 
-  // Cart footer — checkout
+  // Cart footer — checkout (step 1 → step 2)
   document.getElementById('cartFooter').addEventListener('click', e => {
-    if (e.target.closest('.drawer__checkout-btn')) checkoutViaWhatsApp();
+    if (e.target.closest('.drawer__checkout-btn')) showCheckoutStep();
   });
 
   // Cart items — event delegation
@@ -147,13 +147,99 @@ function renderCart() {
 
 function saveCart() { localStorage.setItem('unimart-cart', JSON.stringify(cartItems)); }
 
-function checkoutViaWhatsApp() {
+// ─── 2-Step Checkout ──────────────────────────────────────
+function showCheckoutStep() {
   if (cartItems.length === 0) return;
-  const lines = cartItems.map(item =>
-    `\u2022 ${item.nama} (${item.berat}) x${item.qty} = Rp ${(item.harga * item.qty).toLocaleString('id-ID')}`
+  document.getElementById('cartStep').style.display      = 'none';
+  const step2 = document.getElementById('checkoutStep');
+  step2.style.display = 'flex';
+  updateOngkirBadge();
+
+  // Back button
+  document.getElementById('checkoutBack').onclick = showCartStep;
+  document.getElementById('cartClose2').onclick   = closeCart;
+
+  // Live ongkir update
+  document.getElementById('coBP1').onchange = updateOngkirBadge;
+
+  // Pesan button
+  document.getElementById('btnOrder').onclick = () => {
+    const nama   = document.getElementById('coNama').value.trim();
+    const alamat = document.getElementById('coAlamat').value.trim();
+    const isBP1  = document.getElementById('coBP1').checked;
+    if (!nama)   { document.getElementById('coNama').focus();   return; }
+    if (!alamat) { document.getElementById('coAlamat').focus(); return; }
+    checkoutViaWhatsApp(nama, alamat, isBP1);
+  };
+}
+
+function showCartStep() {
+  document.getElementById('checkoutStep').style.display = 'none';
+  document.getElementById('cartStep').style.display     = '';
+}
+
+function updateOngkirBadge() {
+  const subtotal = cartItems.reduce((s, i) => s + i.harga * i.qty, 0);
+  const isBP1    = document.getElementById('coBP1')?.checked;
+  let ongkir, label;
+
+  if (isBP1) {
+    ongkir = 0;
+    label  = 'Gratis ongkir — Warga BP1';
+  } else if (subtotal >= 100000) {
+    ongkir = 0;
+    label  = 'Gratis ongkir — Belanja ≥ Rp\u00a0100.000';
+  } else {
+    ongkir = 5000;
+    label  = `Ongkir reguler — Rp\u00a0${ongkir.toLocaleString('id-ID')}`;
+  }
+
+  const grand = subtotal + ongkir;
+  const badge = document.getElementById('coOngkirBadge');
+  if (badge) badge.innerHTML = `<span class="co-ongkir-label${ongkir === 0 ? ' co-ongkir-label--free' : ''}">${label}</span>`;
+  const totalEl = document.getElementById('coGrandTotal');
+  if (totalEl) totalEl.textContent = `Rp\u00a0${grand.toLocaleString('id-ID')}`;
+}
+
+function checkoutViaWhatsApp(namaCustomer, alamatCustomer, isWargaBP1) {
+  if (cartItems.length === 0) return;
+
+  const lines = cartItems.map((item, index) =>
+    `${index + 1}. ${item.nama} (${item.berat}) - ${item.qty}x = Rp ${(item.harga * item.qty).toLocaleString('id-ID')}`
   ).join('\n');
-  const total = cartItems.reduce((s, i) => s + i.harga * i.qty, 0);
-  const msg = `Halo, saya ingin memesan dari UNIMart 🛒\n\n${lines}\n\n*Total: Rp ${total.toLocaleString('id-ID')}*\n\nMohon konfirmasi pesanan saya. Terima kasih!`;
+
+  const subtotal = cartItems.reduce((s, i) => s + i.harga * i.qty, 0);
+
+  let ongkir, statusOngkir;
+  if (isWargaBP1) {
+    ongkir = 0; statusOngkir = '(Gratis Ongkir - Warga BP1)';
+  } else if (subtotal >= 100000) {
+    ongkir = 0; statusOngkir = '(Gratis Ongkir - Promo Belanja \u2265 100rb)';
+  } else {
+    ongkir = 5000; statusOngkir = '(Ongkir Reguler)';
+  }
+
+  const grandTotal = subtotal + ongkir;
+
+  const msg =
+`Halo Admin UNIMart! \uD83D\uDC4B Pesanan baru dari website.
+
+\uD83D\uDCDD *Data Pengiriman:*
+- Nama: ${namaCustomer}
+- Alamat: ${alamatCustomer}
+- Area: ${isWargaBP1 ? 'Bumi Pertiwi 1' : 'Luar BP1'}
+
+\uD83D\uDED2 *Detail Pesanan:*
+${lines}
+
+\uD83E\uDDFE *Rincian Biaya:*
+- Subtotal Belanja: Rp ${subtotal.toLocaleString('id-ID')}
+- Ongkos Kirim   : Rp ${ongkir.toLocaleString('id-ID')} ${statusOngkir}
+---------------------------------
+\uD83D\uDCB0 *Total Tagihan: Rp ${grandTotal.toLocaleString('id-ID')}*
+
+Mohon segera diproses ya. Terima kasih! \u2728`;
+
   window.open(`https://wa.me/6287771647019?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
 }
 
