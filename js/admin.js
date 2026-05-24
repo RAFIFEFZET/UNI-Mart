@@ -153,10 +153,10 @@ function renderTable() {
       <td>${p.berat}</td>
       <td>Rp ${p.harga.toLocaleString('id-ID')}</td>
       <td><span class="badge-cat">${LABEL[p.kategori] || p.kategori}</span></td>
-      <td class="td-actions">
+      <td><div class="td-actions">
         <button class="btn-edit" onclick="openModal(${p.id})">Edit</button>
         <button class="btn-del"  onclick="deleteProduct(${p.id})">Hapus</button>
-      </td>
+      </div></td>
     </tr>
   `).join('');
 
